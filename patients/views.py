@@ -8,6 +8,7 @@ from .models import Patient
 from .serializers import PatientSerializer
 from django.shortcuts import get_object_or_404
 from rest_framework import viewsets
+from rest_framework.permissions import IsAuthenticated
 # Create your views here.
 def home(request):
     context = {
@@ -42,3 +43,4 @@ def patient_success(request):
 class PatientViewSet(viewsets.ModelViewSet):
     queryset = Patient.objects.all()
     serializer_class = PatientSerializer
+    permission_classes = [IsAuthenticated]
